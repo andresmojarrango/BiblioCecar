@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Ventas - BiblioCECAR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Barra de Navegación -->
+        <nav class="navbar">
+            <div class="nav-content">
+                <a href="dashboard.html" class="nav-brand">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-.778.099 1.533.284-2.253m0 0A17.919 17.919 0 0 0 12 10.5a17.92 17.92 0 0 0 8.716-2.253" />
+                    </svg>
+                    <span>BiblioCECAR</span>
+                </a>
+                <ul class="nav-links">
+                    <li id="nav-dashboard"><a href="dashboard.html">Dashboard</a></li>
+                    <li id="nav-usuarios"><a href="usuarios.html">Usuarios</a></li>
+                    <li id="nav-libros"><a href="libros.html">Libros</a></li>
+                    <li id="nav-clientes"><a href="clientes.html">Clientes</a></li>
+                    <li id="nav-ingresos"><a href="ingresos.html">Ingresos</a></li>
+                    <li id="nav-inventario"><a href="inventario.html">Inventario</a></li>
+                    <li class="active" id="nav-ventas"><a href="ventas.html">Ventas</a></li>
+                    <li id="nav-lotes"><a href="lotes.html">Lotes</a></li>
+                    <li id="nav-perfil"><a href="perfil.html">Perfil</a></li>
+                </ul>
+                <div class="nav-user">
+                    <span class="user-info" id="user-display-name">Cargando...</span>
+                    <button class="btn-logout-style" id="btn-logout">Cerrar Sesión</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Contenido -->
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Gestión de Ventas</h1>
+                    <p style="color: var(--text-muted); margin-top: 0.25rem;">Registra nuevas ventas de libros y consulta el histórico de transacciones.</p>
+                </div>
+                <button class="btn btn-primary" id="btn-open-create-modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width:1.25rem; height:1.25rem;">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg>
+                    Nueva Venta
+                </button>
+            </div>
+
+            <!-- Alertas de la página -->
+            <div id="ventas-alert" class="alert alert-danger"></div>
+            <div id="ventas-success-alert" class="alert alert-success"></div>
+
+            <!-- Barra de Filtros -->
+            <div class="filters-bar">
+                <div class="form-group">
+                    <label for="filter-desde">Desde</label>
+                    <input type="date" id="filter-desde" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="filter-hasta">Hasta</label>
+                    <input type="date" id="filter-hasta" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="filter-cliente">Nombre Cliente</label>
+                    <input type="text" id="filter-cliente" class="form-control" placeholder="Escribe el nombre...">
+                </div>
+                <div class="form-group">
+                    <label for="filter-libro">Libro</label>
+                    <select id="filter-libro" class="form-control">
+                        <option value="">Todos los Libros</option>
+                        <!-- Libros dinámicos -->
+                    </select>
+                </div>
+                <div class="form-group action-group">
+                    <button class="btn btn-secondary" id="btn-buscar">Buscar</button>
+                </div>
+            </div>
+
+            <!-- Tabla de Ventas -->
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>No. Comprobante</th>
+                            <th>Cliente</th>
+                            <th>Total Venta</th>
+                            <th>Fecha</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-ventas">
+                        <tr>
+                            <td colspan="6" style="text-align: center; color: var(--text-muted);">Cargando ventas...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal: Registrar Venta (Grande) -->
+    <div class="modal-overlay" id="modal-create-venta">
+        <div class="modal-container modal-lg">
+            <div class="modal-header">
+                <h2 class="modal-title">Registrar Nueva Venta</h2>
+                <button class="btn-close" id="btn-close-create-modal">&times;</button>
+            </div>
+            <div id="create-modal-alert" class="alert alert-danger" style="margin: 1rem 1.5rem 0 1.5rem;"></div>
+            <form id="form-create-venta">
+                <div class="modal-body" style="max-height: 70vh;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div class="form-group">
+                            <label for="new-cliente">Seleccionar Cliente</label>
+                            <select id="new-cliente" class="form-control" required>
+                                <option value="">-- Seleccione Cliente --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-comprobante">Número de Comprobante</label>
+                            <input type="text" id="new-comprobante" class="form-control" placeholder="Ej: REC-0001" required>
+                        </div>
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label for="new-observaciones">Observaciones (Opcional)</label>
+                            <input type="text" id="new-observaciones" class="form-control" placeholder="Ej: Venta de libros semestre A">
+                        </div>
+                    </div>
+
+                    <!-- Detalle de la Venta (Libros e ítems) -->
+                    <div style="margin-top: 1.5rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                            <h3 style="font-size: 1rem; font-weight: 700;">Ítems de Venta</h3>
+                            <button type="button" class="btn btn-secondary btn-sm" id="btn-add-item">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width:1rem; height:1rem;">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                                </svg>
+                                Agregar Libro
+                            </button>
+                        </div>
+
+                        <!-- Contenedor de filas dinámicas -->
+                        <div id="items-rows-container">
+                            <!-- Se inyectan filas aquí -->
+                        </div>
+
+                        <div style="display: flex; justify-content: flex-end; margin-top: 1.5rem; font-size: 1.25rem; font-weight: 700; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                            <span>Total Venta: <span id="new-total-display" style="color: var(--primary-color);">$0</span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-create">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Registrar Venta</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Detalle Venta (Recibo) -->
+    <div class="modal-overlay" id="modal-detail-venta">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 class="modal-title">Comprobante de Venta</h2>
+                <button class="btn-close" id="btn-close-detail-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="print-area">
+                <div style="border: 1px solid var(--border-color); padding: 1.5rem; border-radius: var(--radius-sm); background-color: white; font-family: monospace;">
+                    <div style="text-align: center; margin-bottom: 1.5rem;">
+                        <h3 style="font-size: 1.2rem; font-weight: 700; color: var(--primary-color);">CECAR - BiblioCECAR</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-muted);">Sincelejo, Sucre</p>
+                        <p style="font-size: 0.8rem; color: var(--text-muted);">Comprobante Oficial de Biblioteca</p>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; border-bottom: 1px dashed var(--border-color); padding-bottom: 1rem; margin-bottom: 1rem;">
+                        <div><strong>Comprobante:</strong> <span id="det-comprobante">-</span></div>
+                        <div><strong>Fecha:</strong> <span id="det-fecha">-</span></div>
+                        <div><strong>Cliente:</strong> <span id="det-cliente">-</span></div>
+                        <div><strong>Identificación:</strong> <span id="det-cliente-id">-</span></div>
+                        <div><strong>Vendedor (ID):</strong> <span id="det-vendedor">-</span></div>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <table style="width: 100%; font-size: 0.8rem; font-family: monospace;">
+                            <thead>
+                                <tr style="border-bottom: 1px solid var(--text-main);">
+                                    <th style="padding: 0.25rem 0; font-family: monospace;">Libro (Lote)</th>
+                                    <th style="text-align: right; padding: 0.25rem 0; font-family: monospace;">Cant</th>
+                                    <th style="text-align: right; padding: 0.25rem 0; font-family: monospace;">Precio</th>
+                                    <th style="text-align: right; padding: 0.25rem 0; font-family: monospace;">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="det-items-tbody">
+                                <!-- Ítems dinámicos -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem; font-size: 0.9rem; border-top: 1px dashed var(--border-color); padding-top: 0.75rem;">
+                        <div><strong>Total a Pagar:</strong> <span id="det-total" style="font-size: 1.1rem; font-weight: 700; color: var(--primary-color);">-</span></div>
+                    </div>
+
+                    <div style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted); font-style: italic;">
+                        <strong>Observaciones:</strong> <span id="det-observaciones">-</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="window.print()">Imprimir Recibo</button>
+                <button type="button" class="btn btn-primary" id="btn-close-detail">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cargar Scripts -->
+    <script src="../js/api.js"></script>
+    <script src="../js/layout.js"></script>
+</body>
+</html>

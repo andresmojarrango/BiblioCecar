@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - BiblioCECAR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Barra de Navegación -->
+        <nav class="navbar">
+            <div class="nav-content">
+                <a href="dashboard.html" class="nav-brand">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-.778.099 1.533.284-2.253m0 0A17.919 17.919 0 0 0 12 10.5a17.92 17.92 0 0 0 8.716-2.253" />
+                    </svg>
+                    <span>BiblioCECAR</span>
+                </a>
+                <ul class="nav-links">
+                    <li class="active" id="nav-dashboard"><a href="dashboard.html">Dashboard</a></li>
+                    <li id="nav-usuarios"><a href="usuarios.html">Usuarios</a></li>
+                    <li id="nav-libros"><a href="libros.html">Libros</a></li>
+                    <li id="nav-clientes"><a href="clientes.html">Clientes</a></li>
+                    <li id="nav-ingresos"><a href="ingresos.html">Ingresos</a></li>
+                    <li id="nav-inventario"><a href="inventario.html">Inventario</a></li>
+                    <li id="nav-ventas"><a href="ventas.html">Ventas</a></li>
+                    <li id="nav-lotes"><a href="lotes.html">Lotes</a></li>
+                    <li id="nav-perfil"><a href="perfil.html">Perfil</a></li>
+                </ul>
+                <div class="nav-user">
+                    <span class="user-info" id="user-display-name">Cargando...</span>
+                    <button class="btn-logout-style" id="btn-logout">Cerrar Sesión</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Contenido -->
+        <main class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Panel Principal</h1>
+                    <p style="color: var(--text-muted); margin-top: 0.25rem;">Bienvenido al sistema de administración de biblioteca.</p>
+                </div>
+            </div>
+
+            <!-- Grid de Indicadores -->
+            <div class="grid-dashboard">
+                <div class="indicator-card">
+                    <div class="indicator-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+                        </svg>
+                    </div>
+                    <div class="indicator-info">
+                        <h3>Total Libros</h3>
+                        <div class="indicator-value" id="val-total-libros">-</div>
+                    </div>
+                </div>
+
+                <div class="indicator-card">
+                    <div class="indicator-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.079-13.137a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM19 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                        </svg>
+                    </div>
+                    <div class="indicator-info">
+                        <h3>Total Clientes</h3>
+                        <div class="indicator-value" id="val-total-clientes">-</div>
+                    </div>
+                </div>
+
+                <div class="indicator-card">
+                    <div class="indicator-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+                        </svg>
+                    </div>
+                    <div class="indicator-info">
+                        <h3>Ventas (Mes)</h3>
+                        <div class="indicator-value" id="val-cant-ventas">-</div>
+                    </div>
+                </div>
+
+                <div class="indicator-card">
+                    <div class="indicator-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.067 4.06 0l.343.344m-5.833-2.502V6m0 0h-.008v.008H7.5V6Z" />
+                        </svg>
+                    </div>
+                    <div class="indicator-info">
+                        <h3>Ingresos (Mes)</h3>
+                        <div class="indicator-value" id="val-total-ventas">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ventas de Hoy -->
+            <div class="card">
+                <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <span>Ventas de Hoy</span>
+                    <span class="badge badge-secondary" style="font-size: 0.75rem;" id="today-date-badge"></span>
+                </h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Número de Recibo</th>
+                                <th>Total Venta</th>
+                                <th>Fecha / Hora</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-ventas-hoy">
+                            <tr>
+                                <td colspan="3" style="text-align: center; color: var(--text-muted);">Cargando ventas hoy...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Acceso Rápido -->
+            <div class="card">
+                <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1.25rem;">Accesos Rápidos</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <a href="libros.html" class="btn btn-secondary" style="padding: 1rem; flex-direction: column; gap: 0.25rem;">
+                        <strong style="color: var(--primary-color)">Libros</strong>
+                        <span style="font-size: 0.75rem; color: var(--text-muted)">Administrar catálogo de libros</span>
+                    </a>
+                    <a href="clientes.html" class="btn btn-secondary" style="padding: 1rem; flex-direction: column; gap: 0.25rem;">
+                        <strong style="color: var(--primary-color)">Clientes</strong>
+                        <span style="font-size: 0.75rem; color: var(--text-muted)">Registrar y consultar clientes</span>
+                    </a>
+                    <a href="ventas.html" class="btn btn-secondary" style="padding: 1rem; flex-direction: column; gap: 0.25rem;">
+                        <strong style="color: var(--primary-color)">Ventas</strong>
+                        <span style="font-size: 0.75rem; color: var(--text-muted)">Registrar nuevas ventas de libros</span>
+                    </a>
+                    <a href="inventario.html" class="btn btn-secondary" style="padding: 1rem; flex-direction: column; gap: 0.25rem;">
+                        <strong style="color: var(--primary-color)">Inventario</strong>
+                        <span style="font-size: 0.75rem; color: var(--text-muted)">Consultar existencias y lotes</span>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Cargar Scripts -->
+    <script src="../js/api.js"></script>
+    <script src="../js/layout.js"></script>
+</body>
+</html>
